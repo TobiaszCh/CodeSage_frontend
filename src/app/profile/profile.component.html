@@ -15,6 +15,11 @@
                 <mat-icon>settings</mat-icon>
                 <span>Ustawienia</span>
             </button>
+            <button class="sidebar-item" [class.active]="activeSection === 'contact'"
+                (click)="selectSection('contact')">
+                <mat-icon>mail_outline</mat-icon>
+                <span>Kontakt</span>
+            </button>
         </aside>
 
         <main class="profile-content">
@@ -23,7 +28,7 @@
                     <section class="account-summary" aria-label="Profil użytkownika">
                         <div class="user-avatar"><mat-icon>person</mat-icon></div>
                         <div class="user-details">
-                            <h2>{{ username || (isLoadingProfile ? 'Ładowanie profilu…' : 'Brak nazwy użytkownika') }}
+                            <h2>{{ userProfile.username || (isLoadingProfile ? 'Ładowanie profilu…' : 'Brak nazwyużytkownika') }}
                             </h2>
                             <p>Profil Code Sage</p>
                         </div>
@@ -40,7 +45,8 @@
                         <div class="account-detail-list">
                             <div class="account-detail">
                                 <div class="detail-icon"><mat-icon>person_outline</mat-icon></div>
-                                <div><span>Nazwa użytkownika</span><strong>{{ username || 'Brak danych' }}</strong>
+                                <div><span>Nazwa użytkownika</span><strong>{{ userProfile.username || 'Brak danych'
+                                        }}</strong>
                                 </div>
                             </div>
                             <div class="account-detail">
@@ -49,7 +55,8 @@
                             </div>
                             <div class="account-detail">
                                 <div class="detail-icon"><mat-icon>calendar_today</mat-icon></div>
-                                <div><span>Data utworzenia konta</span><strong>{{ createdAt ? (createdAt |
+                                <div><span>Data utworzenia konta</span><strong>{{ userProfile.createdAt ?
+                                        (userProfile.createdAt |
                                         date:'dd.MM.yyyy') : 'Brak danych' }}</strong></div>
                             </div>
                         </div>
@@ -81,6 +88,81 @@
                             Zapisz zmiany
                         </button>
                     </div>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card class="profile-card" *ngIf="activeSection === 'contact'">
+                <mat-card-content>
+
+                    <div class="contact-header">
+                        <div class="notification-icon">
+                            <mat-icon>mail_outline</mat-icon>
+                        </div>
+                        <div>
+                            <h2>Kontakt</h2>
+                            <p>Masz pytania, sugestie lub znalazłeś błąd?
+                                Skontaktuj się z nami poprzez poniższy formularz.</p>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" [formGroup]="contactForm" #formDirective="ngForm"
+                        (ngSubmit)="sendContact(formDirective)">
+
+                        <div class="contact-row">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Imię</mat-label>
+                                <mat-icon matPrefix>person_outline</mat-icon>
+                                <input matInput formControlName="firstName" maxlength="50">
+                                <mat-error>Uzupełnij poprawnie to pole.</mat-error>
+                                <mat-hint align="end" class="counter">{{ contactForm.controls.firstName.value.length }}
+                                    / 50</mat-hint>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Nazwisko</mat-label>
+                                <input matInput formControlName="lastName" maxlength="50">
+                                <mat-error>Uzupełnij poprawnie to pole.</mat-error>
+                                <mat-hint align="end" class="counter">{{ contactForm.controls.lastName.value.length }} /
+                                    50</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Adres e-mail</mat-label>
+                            <mat-icon matPrefix>mail_outline</mat-icon>
+                            <input matInput type="email" formControlName="email" maxlength="254">
+                            <mat-error>Uzupełnij poprawnie to pole.</mat-error>
+                            <mat-hint align="end" class="counter">{{ contactForm.controls.email.value.length }} /
+                                254</mat-hint>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Temat wiadomości</mat-label>
+                            <input matInput formControlName="subject" maxlength="100">
+                            <mat-error>Uzupełnij poprawnie to pole.</mat-error>
+                            <mat-hint align="end" class="counter">{{ contactForm.controls.subject.value.length }} /
+                                100</mat-hint>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Treść wiadomości</mat-label>
+                            <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="5" formControlName="topic"
+                                maxlength="2000"></textarea>
+                            <mat-error>Uzupełnij poprawnie to pole.</mat-error>
+                            <mat-hint align="end" class="counter">{{ contactForm.controls.topic.value.length }} /
+                                2000</mat-hint>
+                        </mat-form-field>
+
+                        <mat-divider></mat-divider>
+
+                        <div class="profile-actions">
+                            <button mat-raised-button class="save-button" type="submit">
+                                <mat-icon>send</mat-icon>
+                                Wyślij wiadomość
+                            </button>
+                        </div>
+
+                    </form>
                 </mat-card-content>
             </mat-card>
         </main>
