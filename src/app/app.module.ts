@@ -5,7 +5,7 @@ import { AppComponent } from './app.component';
 import { CourseComponent } from './course/course.component';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { SubjectComponent } from './subject/subject.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { LoginComponent } from './login/login.component';
 import { CredentialsInterceptor } from './credentials.interceptor';
 import { AnswerSessionComponent } from './answer-session/answer-session.component';
@@ -18,17 +18,17 @@ import { CourseDeleteDialogComponent } from './course/dialogs/delete/course-dele
 import { SubjectDeleteDialogComponent } from './subject/dialogs/delete/subject-delete-dialog.component';
 
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule} from '@angular/material/button';
-import { MatMenuModule} from '@angular/material/menu';
-import { MatDialogModule} from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatInputModule} from '@angular/material/input';
+import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatCardModule } from '@angular/material/card';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatChipsModule } from '@angular/material/chips';
-import { MatListModule} from '@angular/material/list';
+import { MatListModule } from '@angular/material/list';
 import { AnswerSessionDeleteDialogComponent } from './answer-session/dialogs/exit/answer-session-exit-dialog.component';
 import { AnswerSessionOutcomeDialogComponent } from './answer-session/dialogs/outcome/answer-session-outcome-dialog.component';
 import { SubjectInfoDialogComponent } from './subject/dialogs/info/subject-info-dialog.component';
@@ -39,9 +39,11 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SubjectAddDialogComponent } from './subject/dialogs/add/subject-add-dialog.component';
 import { ManageQuestionComponent } from './question-management/question-management.component';
 import { ManageQuestionExitDialogComponent } from './question-management/dialogs/exit/question-management-exit-dialog.component';
-import { MatCheckboxModule} from '@angular/material/checkbox';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { CourseFormComponent } from './course-form/course-form.component';
 import { LandingPageComponent } from './landing-page/landing-page.component';
+import { ProfileComponent } from './profile/profile.component';
+
 
 
 @NgModule({
@@ -64,13 +66,15 @@ import { LandingPageComponent } from './landing-page/landing-page.component';
     ManageQuestionExitDialogComponent,
     SubjectAddDialogComponent,
     CourseFormComponent,
-    LandingPageComponent
+    LandingPageComponent,
+    ProfileComponent
   ],
   imports: [
     HttpClientModule,
     BrowserModule,
     AppRoutingModule,
     FormsModule,
+    ReactiveFormsModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     MatIconModule,
