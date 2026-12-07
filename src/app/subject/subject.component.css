@@ -29,7 +29,6 @@ img {
     width: 100%;
     border-radius: 10px;
     height: 100%;
-
 }
 
 .back-div {
@@ -41,13 +40,13 @@ img {
 
 .image-div {
     margin: 10px;
-    width: 50%;
+    flex: 1;
     max-height: 320px;
 }
 
 .content-div {
     margin: 10px;
-    width: 50%;
+    flex: 1;
 }
 
 .status-div {
@@ -201,11 +200,10 @@ input {
     .image-div,
     .content-div {
         margin: 10px;
-        width: auto;
     }
 
-    .image-div {
-        max-height: 50%;
+    img {
+        max-height: 320px;
     }
 
     header {
