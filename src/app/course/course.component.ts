@@ -24,7 +24,7 @@ export class CourseComponent implements OnInit {
 
   public getNameCourses(): void {
     this.courseService.getCourses().subscribe(value =>
-      this.courseSummaryDto = value)
+      this.courseSummaryDto = value);
   }
 
   public nextTemplete(courseId: number): void {
