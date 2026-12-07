@@ -64,15 +64,22 @@ h2,
     width: 100%;
 }
 
+
 .image-div {
     display: flex;
     justify-content: center;
     position: relative;
 }
 
+
 .delete-button {
+    display: none;
     position: absolute;
     right: 0;
+}
+
+.first-column:hover .delete-button {
+    display: block;
 }
 
 .file-img {
