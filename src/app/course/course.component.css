@@ -85,6 +85,10 @@ img {
     align-items: flex-start;
 }
 
+.course-content-details p {
+    white-space: nowrap;
+}
+
 .status-div {
     display: flex;
     align-items: center;

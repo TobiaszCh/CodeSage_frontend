@@ -36,11 +36,11 @@ h1 {
 }
 
 .correct-answer {
-    background-color: #A5D6A7;
+    background-color: #ecfdf3;
 }
 
 .wrong-answer {
-    background-color: #F1B0B7;
+    background-color: #fff0f2;
 }
 
 .block-cursor {
